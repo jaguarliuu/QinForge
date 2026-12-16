@@ -1,0 +1,48 @@
+// Coordinates are fixed to an instance's place in its file, even when cloth
+// crosses a texture boundary. The two arms traverse their own baked arcs.
+float2 q=float2(East+3000.,North);
+float2 tile=floor(q/float2(100.,120.));
+float2 local=saturate((frac(q/float2(100.,120.))-.028)/.944);
+float2 texel=(10.*tile+min(9.,floor(local*10.))+.5)/float2(600.,500.);
+float4 signals=Flags.SampleLevel(FlagsSampler,texel,0);
+float fraction=Now-dot(signals.ba,float2(5.1,1305.6));
+float age=(fraction<-.04?fraction+1310.72:fraction)-.012*Salt;
+float progress=smoothstep(.0,.164,age);
+float start=Sweep-North-.27*abs(East)-11.*Salt;
+float up=smoothstep(-4.,14.,start);
+float tick=Now*(1.50+.44*Salt)+3.76*East+1.2*North;
+float oldBit=lerp(signals.g,1.-signals.g,Swap);
+float bit=lerp(signals.r,1.-signals.r,Swap);
+float stable=1.-abs(oldBit-bit);
+float black=up*lerp(oldBit*(1.-smoothstep(.0,.56,progress))+bit*smoothstep(.43,1.,progress),bit,stable);
+float white=up*lerp((1.-oldBit)*(1.-smoothstep(.0,.56,progress))+(1.-bit)*smoothstep(.43,1.,progress),1.-bit,stable);
+float3 pose=black*float3(B1,B2.x)+white*float3(B2.y,B3);
+pose+=4.*black*(1.-black)*float3(C1,C2.x)+4.*white*(1.-white)*float3(C2.y,C3);
+float flutter=step(2.6,abs(UV2.x))*UV2.y;
+float3 delta=float3(-pose.y*cos(Turn)-pose.x*sin(Turn),pose.x*cos(Turn)-pose.y*sin(Turn),Height*pose.z)*float3(Breadth,Breadth,1.);
+float cloth=flutter*flutter;
+float air=sin(1.73*tick+6.63*flutter+1.23*UV.y)+.53*cos(.92*tick+9.4*flutter+2.9*UV.y);
+delta.x+=5.49*air*cloth;
+delta.y+=2.12*air*cloth;
+delta.z+=3.21*sin(tick+6.13*flutter+2.8*UV.y)*cloth;
+float flag=step(1.66,abs(UV2.x));
+float sway=lerp(saturate(UV2.y+.9*UV2.x),1.,flag);
+float face=(1.-flag)*saturate(UV2.x);
+float breath=(.72*sin(tick)+.27*sin(.38*tick+1.))*sway;
+delta+=float3(.36,.31,.62)*breath;
+delta.y+=face*(1.21*sin(.48*tick)+2.1*(Salt-.5));
+delta.x+=face*(1.45*Salt-.66+.46*cos(.64*tick));
+delta.z+=face*(1.24*Salt-.73-.44*sin(.56*tick));
+// Each head has its own jaw, crown, and small turn towards the terrace.
+float3 side=P-float3(North*100.,East*100.,Height*161.)+delta;
+float lean=(Salt-.5)*.347+.040*sin(tick*.427);
+float nod=(frac(Salt*3.173)-.5)*.197+.032*cos(.41*tick);
+float jaw=1.-smoothstep(2.,9.,abs(side.z+9.));
+float turnY=side.x*sin(lean)+side.y*cos(lean);
+float turnX=side.x*cos(lean)-side.y*sin(lean);
+float3 model=float3(turnX*cos(nod)-side.z*sin(nod),turnY,side.z*cos(nod)+turnX*sin(nod));
+model.xy*=float2(1.+.148*(frac(Salt*7.39)-.5),1.+.254*(frac(Salt*3.91)-.5)+.121*jaw*(Salt-.55));
+model.y+=smoothstep(13.,22.,side.z)*(6.2*sin(39.*Salt));
+model.z+=smoothstep(11.,23.,side.z)*(5.4*cos(14.*Salt));
+delta+=face*(model-side);
+return delta;

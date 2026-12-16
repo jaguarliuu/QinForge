@@ -1,0 +1,75 @@
+float3 q=P*.01;
+float2 uv=q.xy+float2(.28,.37)*q.z;
+float3 rock=Rock.Sample(RockSampler,uv/190.).rgb;
+float3 detail=Rock.Sample(RockSampler,(q.xz+.25*q.yy)/46.).rgb;
+float3 cloud=Loess.Sample(LoessSampler,q.xy*.00076).rgb;
+float3 S=Transit>.5?normalize(GoldSun):float3(.89749,.41851,.13917);
+float steep=1.-saturate(PN.z);
+float ndl=saturate(dot(PN,S));
+float up=saturate(PN.z);
+float3 V=-Cam;
+float dist=length(P-Eye)*.01;
+float river=saturate(1.-abs(q.y+3650.)/640.);
+float strata=sin(q.z*.26+.02*q.y+rock.x*12.);
+float alt=saturate((q.z-100.)/720.);
+float dry=.1+.9*saturate(VC.b*.97+.39*alt+.44*steep-.3*river);
+float3 bed=lerp(float3(.059,.047,.032),float3(.121,.091,.069),dry);
+float dust=saturate(.46+1.19*cloud.y-.7*steep);
+bed=lerp(bed, float3(.141,.103,.075),dust*.63);
+float diff=clamp(dot(rock,float3(.8,.8,.8))+.58*detail.x,.12,.86);
+float2 roam=cloud.rg*.59+rock.xy*.028;
+float3 lump=Loess.Sample(LoessSampler,(q.xy+.2*q.zy)/421.+roam).rgb;
+bed*=.357+1.34*diff+.043*strata+.268*(lump.r+.12);
+float ao=saturate(VC.r+.06);
+float3 ambient=float3(.92,.99,1.10)*(.56+up*.82)*ao;
+float3 sun=float3(1.,.68,.4)*8.9*ndl*VC.g*ao;
+if(Transit>.5){
+    float3 r=normalize(CinnabarSun),b=normalize(JadeSun);
+    float3 fill=float3(.31,.52,.92)*saturate(dot(b,PN))*smoothstep(-.03,.18,b.z)
+               +float3(.89,.23,.084)*saturate(dot(r,PN))*smoothstep(-.03,.18,r.z);
+    sun=(float3(1.,.691,.385)*8.45*ndl*smoothstep(-.03,.18,S.z)+fill*2.48)*lerp(.47,1.,VC.g)*ao;
+    ambient*=float3(.54,.64,.79);
+}
+float3 color=bed*(sun+ambient);
+color=lerp(color*float3(.78,.945,1.22),color,saturate(ndl*1.6));
+float layer=saturate((dist-800.)*.000069);
+float bright=pow(saturate(dot(S,V)),13.);
+float mist=layer*(.78-.31*alt);
+float foot=saturate(1.-max(q.z,0.)*.003)*smoothstep(1100.,7800.,dist);
+float3 haze=float3(.545,.531,.558)+bright*float3(1.65,.81,.31);
+if(Transit>.5){
+    float blue=pow(saturate(dot(V,JadeSun)),17.);
+    float red=pow(saturate(dot(V,CinnabarSun)),17.);
+    haze=float3(.178,.177,.218)+bright*float3(1.31,.65,.24)+blue*float3(.133,.226,.31)+red*float3(.35,.096,.061);
+}
+color=lerp(color,haze,saturate(mist+.29*foot));
+
+
+float viewBack=1.-smoothstep(-.91,.22,V.x);
+float nearMist=smoothstep(410.,5200.,dist);
+float altitude=smoothstep(650.,3100.,Eye.z*.01);
+float3 mistWest=lerp(float3(.214,.218,.237),float3(.684,.604,.579),nearMist);
+float mistFoot=1.-smoothstep(.0,280.,max(0.,q.z));
+float dim=lerp(.78,1.,1.-viewBack);
+float air=viewBack*(.63*nearMist+.25*mistFoot+.093);
+color=lerp(color*dim,mistWest,saturate(air-.14*altitude));
+
+float3 sunAir=float3(.758,.587,.473)+float3(.89,.625,.39)*bright;
+if(Transit>.5)sunAir=float3(.322,.286,.273)+float3(.75,.466,.269)*bright;
+float strataMist=smoothstep(1.1,7.8,dist*.001)*(.287+.357*mistFoot);
+color=lerp(color,sunAir,strataMist*saturate(bright*.71+.183)*saturate(1.01-altitude));
+float2 rim=abs(q.xy-float2(2800.,0.))-float2(3220.,3070.);
+float mask=max(rim.x,rim.y);
+float baseband=smoothstep(43.,410.,mask+33.*(cloud.y-.25));
+float headland=smoothstep(5.,91.,q.z);
+float mix=saturate(.473*baseband+.527*max(headland,smoothstep(310.,850.,mask)));
+float footlight=smoothstep(0.,51.,q.z);
+float3 wash=lerp(float3(.27,.177,.086),float3(.118,.099,.076),saturate(steep*2.+.27+.37*river));
+float3 baseColor=lerp(wash*(.7+.82*lump.x+.4*rock.x),color,.21+.79*footlight);
+float rimSun=lerp(1.,.74+.26*VC.g,headland);
+SoilBase=Apron*(1.-mix)*rimSun;
+float depth=length(q.xy-float2(2800.,0.));
+float distant=smoothstep(13800.,26640.,depth);
+float3 hazeBack=lerp(float3(.87,.713,.635),float3(1.88,1.27,.86),saturate(dot(V,S)*.92));
+if(Transit>.5)hazeBack=haze;
+return lerp(baseColor,hazeBack,.87*distant)*mix*rimSun;

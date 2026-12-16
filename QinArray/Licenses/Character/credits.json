@@ -1,0 +1,135 @@
+{
+  "mpfb2": "0bf1118c5918b60c6f86c7ad7f05fa3cf1012613",
+  "files": [
+    {
+      "file": "asian-male-old.target.gz",
+      "origin": "src/mpfb/data/targets/macrodetails/asian-male-old.target.gz",
+      "sha256": "8f931e96529904375a442c77be0c31d60ace6c0461645ed7ab1a43a3c378a247"
+    },
+    {
+      "file": "asian-male-young.target.gz",
+      "origin": "src/mpfb/data/targets/macrodetails/asian-male-young.target.gz",
+      "sha256": "0928ed8b9f08f60afb9884cf9e9f33a939ed3a85d7f136de9ccc88a76981d6d7"
+    },
+    {
+      "file": "base.obj",
+      "origin": "src/mpfb/data/3dobjs/base.obj",
+      "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+    },
+    {
+      "file": "brown_eye.png",
+      "origin": "MakeHuman system CC0",
+      "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
+    },
+    {
+      "file": "chin-height-incr.target.gz",
+      "origin": "src/mpfb/data/targets/chin/chin-height-incr.target.gz",
+      "sha256": "4f05b61b39266801b0a333c208d274ff109250fe9e4512c486a455806878e15c"
+    },
+    {
+      "file": "chin-prominent-incr.target.gz",
+      "origin": "src/mpfb/data/targets/chin/chin-prominent-incr.target.gz",
+      "sha256": "e0d5ec5e213b88719def0f43ddaa7107796fc02f7447e2b2f140d9fe513a6ac8"
+    },
+    {
+      "file": "chin-width-incr.target.gz",
+      "origin": "src/mpfb/data/targets/chin/chin-width-incr.target.gz",
+      "sha256": "68764b6ec7c923597beaaf643f71c41f00c93639d9bb522c169c279db2ad299e"
+    },
+    {
+      "file": "eyebrows-angle-down.target.gz",
+      "origin": "src/mpfb/data/targets/eyebrows/eyebrows-angle-down.target.gz",
+      "sha256": "2c45c5f65406f0e987c586b03d5c07953d375fa19b38ffc7775edc160a7596df"
+    },
+    {
+      "file": "high-poly.mhclo",
+      "origin": "MakeHuman system CC0",
+      "sha256": "b183cfe37120ab726f9b3f2ea6cd3a64c44ce7b4bd91a77c841cf70c04f83a0d"
+    },
+    {
+      "file": "high-poly.obj",
+      "origin": "MakeHuman system CC0",
+      "sha256": "da2493215b708a344c33dc72f2a9a5b8fa985dcc5a70ad3b208995cf871da8e1"
+    },
+    {
+      "file": "l-cheek-bones-incr.target.gz",
+      "origin": "src/mpfb/data/targets/cheek/l-cheek-bones-incr.target.gz",
+      "sha256": "ea5aa60abcc2926e61cdabf5d40701c2b23b3f8027f949cea0b80bcbc55df301"
+    },
+    {
+      "file": "l-cheek-volume-decr.target.gz",
+      "origin": "src/mpfb/data/targets/cheek/l-cheek-volume-decr.target.gz",
+      "sha256": "202ff036e39abea154e0896ad34641184c5e8b77610dca9e1e8e4ce4a5db1bc4"
+    },
+    {
+      "file": "l-eye-bag-incr.target.gz",
+      "origin": "src/mpfb/data/targets/eyes/l-eye-bag-incr.target.gz",
+      "sha256": "45bd5a9415b7da13e42fb1b8f33e8023d2948cdfa27e40cf393496e827d754b4"
+    },
+    {
+      "file": "LICENSE.md",
+      "origin": "LICENSE.md",
+      "sha256": "5cefb60680cb9efd4550a2e65d719021cfbec9dad3658481d11d48ae863ce04d"
+    },
+    {
+      "file": "middleage_asian_male.mhmat",
+      "origin": "MakeHuman system CC0",
+      "sha256": "341a041eeb9c4bb51133fafb4d61e859a36dbd142c75c7cef4531606143c4e22"
+    },
+    {
+      "file": "middleage_lightskinned_male_diffuse2.png",
+      "origin": "MakeHuman system CC0",
+      "sha256": "e897c4cc1b6ad5d10a7d2b2be92402feda4e772e6582dfaf0a1e8fc4621d8097"
+    },
+    {
+      "file": "nose-hump-incr.target.gz",
+      "origin": "src/mpfb/data/targets/nose/nose-hump-incr.target.gz",
+      "sha256": "ca6649d78752cca02fdb37f10804e021713b4fbfe2f85136e12b5787cc654aa6"
+    },
+    {
+      "file": "nose-scale-depth-incr.target.gz",
+      "origin": "src/mpfb/data/targets/nose/nose-scale-depth-incr.target.gz",
+      "sha256": "49f63b72f04f637ed38061acce579c0948d29175d949bf21e6bfed354c0a10bf"
+    },
+    {
+      "file": "r-cheek-bones-incr.target.gz",
+      "origin": "src/mpfb/data/targets/cheek/r-cheek-bones-incr.target.gz",
+      "sha256": "c608528b9e5e1c670179cfb502dab3d9478a77bb942f7c8186cd072a7369e9b9"
+    },
+    {
+      "file": "r-cheek-volume-decr.target.gz",
+      "origin": "src/mpfb/data/targets/cheek/r-cheek-volume-decr.target.gz",
+      "sha256": "ea12455c7a85e7b3b5e6e4882b4b68823a00bcaef4ea048cc49be452a139c1bc"
+    },
+    {
+      "file": "r-eye-bag-incr.target.gz",
+      "origin": "src/mpfb/data/targets/eyes/r-eye-bag-incr.target.gz",
+      "sha256": "552483d9b4cd846d5bc864e6866d8bc9db79fdf44233cb30be2d084e5d4373d0"
+    },
+    {
+      "file": "rig.default.json",
+      "origin": "src/mpfb/data/rigs/standard/rig.default.json",
+      "sha256": "8b949de35c2dd70dbb5094e57a8586c3b9a9f650775a293212581a8f67be6797"
+    },
+    {
+      "file": "universal-male-old-averagemuscle-averageweight.target.gz",
+      "origin": "src/mpfb/data/targets/macrodetails/universal-male-old-averagemuscle-averageweight.target.gz",
+      "sha256": "3721ecc3f7a6af1d7c22ef20c709b1d37402445b3d203fe31e762b12356b59a6"
+    },
+    {
+      "file": "universal-male-young-averagemuscle-averageweight.target.gz",
+      "origin": "src/mpfb/data/targets/macrodetails/universal-male-young-averagemuscle-averageweight.target.gz",
+      "sha256": "e814651195c53971503d9823d6841216718a561951ef064f81d132297f4fa494"
+    },
+    {
+      "file": "universal-male-young-maxmuscle-averageweight.target.gz",
+      "origin": "src/mpfb/data/targets/macrodetails/universal-male-young-maxmuscle-averageweight.target.gz",
+      "sha256": "833caafc302bd9306de494f32ee1bc51d3a2e6641183329b031ac06ef0f4277e"
+    },
+    {
+      "file": "weights.default.json",
+      "origin": "src/mpfb/data/rigs/standard/weights.default.json",
+      "sha256": "154b866774a8c2b055a8e86419f22a87b76c60440fdcb70bcb78345f00924e89"
+    }
+  ]
+}

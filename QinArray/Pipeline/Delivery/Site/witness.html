@@ -1,0 +1,67 @@
+<main id="start">
+<section class="page match" aria-labelledby="match-title">
+<div class="preamble"><div><h1 id="match-title">一旗之差</h1><p>两列同算 13 ＋ 29。看最右侧的输出兵，只有他收到了不同的命令。</p></div><div class="flex">
+<button class="btn accent" id="replay">从头播放</button><a href="#audit" class="btn">导入记录验算 ↓</a></div></div>
+<div class="pairing" id="pair">
+<div class="duo">
+<figure class="take">
+<figcaption><strong><i>甲</i> 正常举旗</strong><span id="caption0"></span></figcaption>
+<video id="control" class="record" preload="metadata" playsinline poster="Evidence/Witness/Witness0.png" aria-label="无干预的实机记录" src="Evidence/Witness/Witness0.mp4"></video>
+</figure>
+<figure class="take">
+<figcaption><strong><i>乙</i> 最低位反举</strong><span id="caption1"></span></figcaption>
+<video id="changed" class="record" preload="metadata" playsinline muted poster="Evidence/Witness/Witness1.png" aria-label="只反举最低位的实机记录" src="Evidence/Witness/Witness1.mp4"></video>
+</figure>
+</div>
+<div class="track">
+<button id="toggle" class="toggle" aria-label="播放或暂停"><span class="playicon"></span></button>
+<span class="slice" id="position">00∶05</span>
+<input type="range" id="timeline" min="0" max="1211" value="150" aria-label="两列同步帧">
+<span class="slice">00∶40</span>
+<div class="steps"><button id="back" title="上一帧" aria-label="上一帧">‹</button><span id="number">150 帧</span><button id="forward" title="下一帧" aria-label="下一帧">›</button></div>
+<button id="mute" class="tiny" aria-pressed="false">静音</button><button id="expand" class="tiny">全屏</button>
+</div>
+<div class="stops" id="stops">
+<button data-frame="0">输入</button><button data-frame="92">拆位</button><button data-frame="140">反举</button><button data-frame="231">进位</button><button data-frame="826">写回</button><button data-frame="937">传令</button><button data-frame="1026">铜盘</button><button data-frame="1105">旗屏</button>
+</div>
+<div class="narrative"><span id="trackmark" class="smallcap"></span><p id="narration"></p></div>
+</div>
+<div class="links row"><div class="hint" id="match-hint">每秒 30 帧，首帧记作 0。对照时听甲列声音。空格播放，左右键逐帧。</div><div class="flex"><a class="textlink" target="_blank" rel="noopener" href="Evidence/Witness/Witness0.mp4">甲列原片 ↗</a><a class="textlink" target="_blank" rel="noopener" href="Evidence/Witness/Witness1.mp4">乙列原片 ↗</a></div></div>
+</section>
+<section id="audit" class="page" aria-labelledby="check-title">
+<div class="preamble"><div><div class="rubric">现场记录　/　独立复算</div><h2 class="headline" id="check-title">从旗的高度读出答案</h2></div>
+<p class="side">在交互版按 <kbd>3</kbd> 再按 <kbd>P</kbd>，运算完按 <kbd>S</kbd>。把保存的 CSV 拖入下方或点“打开记录”。文件只在本机读取。</p></div>
+<div class="chooser" id="drop">
+<select id="runs" aria-label="选择记录"></select>
+<button class="btn accent" id="import">打开记录</button><input type="file" id="picker" accept=".csv" hidden>
+<a id="source" class="textlink" href="Evidence/Witness/Witness1.csv" download>原始 CSV ↓</a>
+<span class="hint" id="origin"></span>
+</div>
+<div class="bad" id="bad" role="alert" hidden></div>
+<div class="leaf">
+<div class="diagram">
+<div class="equation"><div><span id="equation"></span> <em id="answer"></em></div><span id="pass" class="verified">已验算</span></div>
+<div class="row details"><span id="expected"></span><span id="polarity"></span></div>
+<div class="cells" id="bits"></div>
+<div class="row bitline"><span id="bitname"></span><button class="jump" id="jump">跳到对应画面 ↑</button></div>
+<div class="truth" id="truth"></div>
+<div class="sensor">
+<div class="row"><strong id="reporttitle"></strong><small class="mono" id="timeinfo"></small></div>
+<div id="heights" class="heights"></div>
+<p id="reading"></p>
+</div>
+</div>
+<aside class="route">
+<h3>五十排传令</h3>
+<p>从第一次写出到末排，每次交接都会记录全字节。点任意一排查看当时的值。</p>
+<div class="grid50" id="rows" aria-label="五十排接力"></div>
+<div class="row" id="inspectrow"><span id="rowname"></span><span id="rowvalue" class="mono"></span></div>
+<dl class="stamps" id="stamps"></dl>
+<p class="method">先从举起的旗判定输入和输出，再按门的顺序拼回八位。最后独立计算无干预的答案，核对差异是否正好落在反举位上。</p>
+</aside>
+</div>
+<details class="how"><summary>验算依据与边界</summary><p>位置来自角色组件空间中的旗布根骨。引擎要求一侧高于 2,400 毫米，另一侧低于 1,400 毫米。CSV 取整到毫米，所以复核时接受刚好落在阈值上的读数。黑旗在左手，白旗在右手。左右均按旗手自己的方向。</p>
+<p>每个加法位按 P = A 异或 B、G = A 与 B、S = P 异或进位、H = P 与进位、C = G 或 H 执行。S 是本位结果，C 传给下一位。减法先翻转 B，初始进位设为 1。逐条核对次序、旗值、干预掩码和传令结果只能检验数据内部的一致性，不能证明文件来源。运行时对照以 CSV 的帧号减 210 为准。录像含一次 36 帧暂停，计算毫秒在暂停时不递增。</p>
+</details>
+<div class="foot"><a href="index.html"><img src="Showcase/seal.svg" alt="">返回放映厅</a><a href="array.html">查看三十万组旗阵的运算轨迹　→</a></div>
+</section></main>

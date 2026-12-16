@@ -1,0 +1,20 @@
+LDI 84
+STA a
+LDI 36
+STA b
+loop: LDA a
+SUB b
+JZ done
+JNC small
+STA a
+JMP loop
+small: LDA b
+SUB a
+STA b
+JMP loop
+done: LDA a
+OUT
+HLT
+ORG 240
+a: BYTE 0
+b: BYTE 0

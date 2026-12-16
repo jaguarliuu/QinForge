@@ -1,0 +1,24 @@
+{
+  "source": "https://polyhaven.com/a/dirt_floor",
+  "license": "CC0",
+  "authors": {
+    "eye-candy.xyz": "All"
+  },
+  "files": {
+    "Diffuse": {
+      "size": 3944426,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirt_floor/dirt_floor_diff_2k.jpg",
+      "md5": "dace6e0d469e7b99f0794b941f06bab8"
+    },
+    "nor_dx": {
+      "size": 4973546,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirt_floor/dirt_floor_nor_dx_2k.jpg",
+      "md5": "4f758c871ede1ae26ccb77381c3169ff"
+    },
+    "arm": {
+      "size": 2716388,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/dirt_floor/dirt_floor_arm_2k.jpg",
+      "md5": "bfb4e055af511e4df8db909926054f0a"
+    }
+  }
+}

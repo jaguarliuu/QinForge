@@ -1,0 +1,25 @@
+{
+  "source": "https://polyhaven.com/a/rock_face_03",
+  "license": "CC0",
+  "authors": {
+    "Dario Barresi": "Photography",
+    "Rico Cilliers": "Processing"
+  },
+  "files": {
+    "Diffuse": {
+      "size": 3814362,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_diff_2k.jpg",
+      "md5": "657add9e8a8dffaeed19bdfc58078b59"
+    },
+    "nor_dx": {
+      "size": 4462567,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_nor_dx_2k.jpg",
+      "md5": "daca10c7ff9153b89c47893b9ddf0707"
+    },
+    "arm": {
+      "size": 3215097,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face_03/rock_face_03_arm_2k.jpg",
+      "md5": "f7999b2d14ebbea91e1a5adfb7beabc3"
+    }
+  }
+}

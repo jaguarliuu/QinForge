@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; media-src 'self' file: blob:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>阵图 · 天枢 人列计算机</title>
+<link rel="icon" href="../QinArray/Pipeline/Delivery/Site/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../QinArray/Pipeline/Delivery/Site/suite.css">
+<link rel="stylesheet" href="../QinArray/Pipeline/Delivery/Site/array.css">
+<script defer src="../QinArray/Pipeline/Delivery/Site/frame.js"></script>
+<script defer src="reel.js"></script>
+<script defer src="../QinArray/Pipeline/Delivery/Site/tape-reader.js"></script>
+<script defer src="../QinArray/Pipeline/Delivery/Site/order-reader.js"></script>
+<script defer src="../QinArray/Pipeline/Delivery/Site/array.js"></script>
+<style>@font-face{font-family:Wenkai;src:url('../QinArray/Content/Qin/Fonts/LXGWWenKai-Regular.ttf') format('truetype');font-display:swap}</style></head>
+<body class="array">
+<a class="skip" href="#start">跳至正文</a>
+<header class="mast">
+<a class="brand" href="index.html" aria-label="天枢 · 旗阵实验室"><img width="43" height="43" src="../QinArray/Pipeline/Delivery/Site/seal.svg" alt=""><span>天枢<small>人列计算机</small></span></a>
+<nav aria-label="项目"><a href="../README.md">构建指南</a>
+<a href="https://github.com/jaguarliuu/QinForge/releases" target="_blank" rel="noopener">Windows 版 ↗</a></nav>
+</header>
+<main id="start" class="page">
+<div class="preamble"><div><h1>六公里阵图</h1><p>改数后发令，或点阵图查旗位。</p></div>
+<div class="flex">
+<button id="loadq" class="btn">打开 QTF</button><input id="fileq" type="file" accept=".qtf" hidden>
+<button id="saveq" class="btn">导出 Blender 轨迹 ↓</button><button id="savep" class="btn">导出竹简 ↓</button><button id="order-open" class="btn accent">王台发令　↗</button></div></div>
+<div class="notice" id="loadstate" aria-live="polite">正在核验 Blender 母版数据</div>
+<div class="desk">
+<section class="compute">
+<div class="rubric">八位运算</div>
+<div class="formula" id="formula">13 ＋ 29</div>
+<div class="inputs">
+<label><span>A</span><input type="number" id="left" value="13" min="0" max="255" step="1" inputmode="numeric" aria-label="输入 A，0 到 255"></label>
+<label><span>B</span><input type="number" id="right" value="29" min="0" max="255" step="1" inputmode="numeric" aria-label="输入 B，0 到 255"></label>
+</div>
+<label class="op"><span>运算</span><select id="op" aria-label="运算指令">
+<option value="4">ADD　加法</option><option value="6">SUB　减法</option>
+<option value="8">AND　与</option><option value="10">OR　或</option>
+<option value="12">XOR　异或</option><option value="14">NAND　与非</option>
+<option value="16">NOT　按位取反</option><option value="17">SHL　左移一位</option><option value="18">SHR　右移一位</option>
+</select></label>
+<button id="go">发　令 <span>→</span></button>
+<div class="presets"><span>试算</span><button data-preset="4,1,0">1 ＋ 0</button><button data-preset="4,255,1">255 ＋ 1</button><button data-preset="12,169,101">异或</button></div>
+<hr>
+<div class="row"><span>运算区</span><span id="progress" class="mono"></span></div>
+<div id="partial" class="strip"></div>
+<div class="sumline"><span id="partialnum"></span><span id="carry" class="mono"></span></div>
+<hr>
+<div class="row"><span>末排回令</span><span id="arrived" class="mono"></span></div>
+<div id="port" class="strip"></div>
+<div class="rx"><span id="receipt"></span><small id="packet"></small></div>
+</section>
+<section class="whole" aria-label="百人组阵图">
+<div class="maphead row"><strong>全阵 <span>60 列 × 50 排</span></strong><span id="counter"></span></div>
+<div class="land" id="land">
+<canvas id="array" width="600" height="500" tabindex="0" role="application" aria-label="阵图。方向键点选阵位，空格播放"></canvas>
+<div class="mesh"></div><div class="traces" id="traces"></div><div id="picked"></div>
+</div>
+<div class="scale row"><span>西</span><span id="place">南　·　王台</span><span>东</span></div>
+<div class="clockline">
+<button id="play-tape" aria-label="播放阵图">播放</button><input type="range" min="0" max="131" id="scrub" aria-label="第几拍" value="39">
+<span id="tick" class="mono"></span>
+<select id="rate" aria-label="播放速度"><option value="0.25">¼ 速</option><option value="0.5">½ 速</option><option value="1" selected>1 倍</option><option value="2">2 倍</option></select>
+</div>
+<div class="jumps" id="jumps"></div>
+</section>
+<aside class="inspect">
+<div class="row"><div class="rubric">方阵取样</div><span id="slot-id" class="mono"></span></div>
+<h2 id="slot-name"></h2>
+<p id="slot-use"></p>
+<div class="glass" id="glass">
+<canvas width="10" height="10" id="magnify" tabindex="0" aria-label="选中方阵内的 10 乘 10 百人组，方向键可逐组选择"></canvas>
+<div class="ten-grid"></div><div id="lens"></div>
+</div>
+<div class="row blacksum"><span id="cohort"></span><span id="cell"></span></div>
+<dl id="pins"></dl>
+<div class="probes"><button data-track="A">存储 A</button><button data-track="S">和位 S</button><button data-track="C">进位 C</button><button data-track="Y">输出 Y</button></div>
+</aside>
+</div>
+<details class="reelnote">
+<summary>读图、验算与 Blender 使用方法</summary>
+<div class="explain"><div><h3>阵面上的一格是多少人</h3><p>全阵六公里见方，分为 3,000 个万人阵。每个万人阵里有 10 × 10 个百人组，放大图上的一个小格对应一百面同色旗。黑为 1，白为 0。右侧列出不同职责的百人组数。淡金色横线标出正在传递的字节。</p></div><div><h3>数值从哪里来</h3><p>网页在本地计算八位结果，每道门都回读百人组票数。程序以每拍一排的速度转发数据，从上一排重新表决出字节。加减法从最低位开始取进位。减法的 C 为 1 表示没有借位。完成时按八位截断，Z 为 1 表示结果是零。单人故障实验请在交互版按 7。</p></div><div><h3>用同一卷数据重建场景</h3><p>导出的 QTF1 含 132 拍，每拍对应 Blender 的三帧。用交付目录下的 Tools / MakeReel.ps1 加 -Tape 参数写入新副本。导入其他轨迹时，本页会用开头给出的算式独立重算并逐字节比对。仅支持天枢导出的无干预八位轨迹。</p><a href="manual.html#production" class="textlink">查看命令和机位 <span>↗</span></a></div></div>
+</details>
+<div class="foot"><a href="../QinArray/Manual/Assembly.md">指令集与示例</a><a href="https://github.com/jaguarliuu/QinForge">QinForge ↗</a></div>
+</main>
+<dialog class="edict" id="edict" aria-labelledby="edict-title">
+<div class="inner">
+<div class="row"><span class="rubric">八位阵　/　万旗发令</span><button class="close" data-close aria-label="关闭王台发令">×</button></div>
+<h2 id="edict-title">换一面旗，大阵会怎么变？</h2>
+<p class="hint">选择左图保留输入，右图反转 A 的最低位。拖动滑杆，比较每排的旗色。</p>
+<div class="fields">
+<button id="normal" aria-pressed="true"><strong>本令</strong><span class="equality"></span><canvas width="600" height="500" aria-hidden="true"></canvas><span class="pop"></span></button>
+<button id="invert" aria-pressed="false"><strong>改令</strong><span class="equality"></span><canvas width="600" height="500" aria-hidden="true"></canvas><span class="pop"></span></button>
+</div>
+<div class="clockrow"><span class="hint">排数</span><input type="range" id="turns" min="1" max="50" value="50" aria-label="预演的排数"><output id="turns-out" for="turns"></output></div>
+<div class="hint" id="compare" role="status"></div>
+<hr>
+<div class="row"><h3>把这道题送到王台</h3><a class="textlink" href="https://github.com/jaguarliuu/QinForge/releases" target="_blank" rel="noopener">获取 Windows 版 ↗</a></div>
+<p class="hint" id="byhand"></p>
+<div id="local-order">
+<p class="hint">也可复制启动命令，按 <kbd>Win + R</kbd>，粘贴并回车即可进入这场 80 秒的演出。</p>
+<div class="copypath"><input id="order-cmd" aria-label="本机 Windows 启动命令" readonly><button id="order-copy">复制命令</button></div>
+<div id="order-note" role="status" class="hint"></div>
+</div>
+</div>
+</dialog>
+<noscript>请在启用 JavaScript 的浏览器中打开。</noscript>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "source": "https://polyhaven.com/a/rough_wood",
+  "license": "CC0",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "files": {
+    "Diffuse": {
+      "size": 2223327,
+      "md5": "f5f9c55696f047ceaa49dc97c5aa5526",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_wood/rough_wood_diff_2k.jpg"
+    },
+    "nor_dx": {
+      "size": 2437539,
+      "md5": "e6b33aad7be0c95dfffff25a849b04b3",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_wood/rough_wood_nor_dx_2k.jpg"
+    },
+    "arm": {
+      "size": 575486,
+      "md5": "2f6ee37ee8810aeeb72a14a7d345ba9f",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_wood/rough_wood_arm_2k.jpg"
+    }
+  }
+}

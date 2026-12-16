@@ -1,0 +1,18 @@
+float2 tc=UV;
+float seed=UV2.x;
+float2 uv=float2(tc.x*2.39,tc.y*.81)+seed*3.77;
+float2 dx=float2(.017,-.004)*Wind;
+float3 p0=Dust.Sample(DustSampler,(uv-dx)*.391).rgb;
+float3 p1=Dust.Sample(DustSampler,(uv+float2(p0.x,p0.z)*.25-1.74*dx)*1.12).rgb;
+float3 p2=Rock.Sample(RockSampler,uv*2.1+float2(.1,.03)-dx*1.67).rgb;
+float flow=saturate((p1.y*.66+p0.x*.40+p2.x*.19)*1.6-.13);
+float2 s=2.*tc-1.;
+float wave=sin(tc.x*11.+seed*7.+.13*Wind)*.16+cos(tc.x*24.-.26*Wind)*.081;
+s.y+=wave+lerp(-.07,.1,p1.r);
+float mask=saturate(1.-dot(s,s));
+mask*=mask*smoothstep(.04,.26,tc.y)*(1.-smoothstep(.76,.99,tc.y));
+float r=length(P-Eye);
+float sidelight=pow(saturate(dot(-Cam,float3(.89749,.41851,.13917))),8.);
+Alpha=mask*flow*saturate(VC.r)*lerp(.32,.60,smoothstep(9800.,20700.,Eye.z))*smoothstep(510.,1950.,r)*(1.-smoothstep(.76,.98,abs(Cam.z)));
+float3 c=lerp(float3(.71,.48,.296),float3(1.26,.86,.51),VC.g);
+return c*(.83+.44*p1.g)+sidelight*float3(2.4,1.35,.57);

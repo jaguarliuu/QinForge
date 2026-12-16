@@ -1,0 +1,1 @@
+{"FileVersion":3,"EngineAssociation":"5.9","Category":"","Description":"Qin Array | A Machine of Men","Modules":[{"Name":"QinArray","Type":"Runtime","LoadingPhase":"Default"}],"Plugins":[{"Name":"PythonScriptPlugin","Enabled":true},{"Name":"EditorScriptingUtilities","Enabled":true},{"Name":"AndroidFileServer","Enabled":false}]}

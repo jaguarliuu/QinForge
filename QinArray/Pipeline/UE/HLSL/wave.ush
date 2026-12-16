@@ -1,0 +1,16 @@
+float wind=sin(phase*1.25+8.*UV2.y)+.47*cos(phase*.56+3.*UV2.y);
+float hand=saturate((UV2.x-.49)*2.);
+float lengthW=lerp(UV2.y,1.,fly)*hand;
+float stroke=(sin(progress*3.14159)*abs(signals.r-signals.g)+.91*(1.-active))*lengthW;
+float3 shift=float3(3.*sin(phase*.51),3.1*cos(phase*.74),1.9*sin(phase*.82))*lengthW;
+shift+=float3(32.,-8.,-75.)*stroke;
+shift+=float3(7.2*wind,-4.*wind,5.2*sin(phase+UV.y*2.+UV.x*4.2))*UV2.y*fly;
+float range=length(P-Eye)*.01;
+// Stochastic horizon: platoons sink at different distances, not on one ring.
+float2 platoon=floor(texel*float2(600.,500.));
+float h1=frac(52.982*frac(dot(platoon,float2(.06711056,.00583715))));
+float select=frac(UV2.x)*2.280;
+float cutoff=680.+542.*select+68.*(h1-.5);
+float lower=smoothstep(cutoff-210.,cutoff+111.,range);
+shift.z-=355.*lower;
+return shift;

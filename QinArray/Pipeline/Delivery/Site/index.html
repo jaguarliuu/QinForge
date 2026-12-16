@@ -1,0 +1,36 @@
+<main id="start">
+<section class="prologue" aria-label="三部影片">
+<div class="backdrop">
+<img class="plate shown" src="Showcase/River.png" fetchpriority="high" alt="落日下的王台，执笏的君主背对观众，隔着云尘俯视六公里旗阵">
+<img class="plate" src="Showcase/TianShu.png" fetchpriority="low" alt="三位身着铠甲的旗手在阵前举旗">
+<img class="plate" src="Showcase/Epoch.png" fetchpriority="low" alt="三颗太阳悬在山谷上方">
+</div>
+<div class="cast">
+<div class="halfline"><span></span>人 列 计 算 机<span></span></div>
+<h1>天枢</h1>
+<div class="latin" lang="en">A MACHINE OF MEN</div>
+<p id="tagline">一面旗起，三千万人应。</p>
+<div class="actions"><button class="play" id="watch"><span class="triangle"></span><span id="watch-title">播放《万旗》</span></button><a class="to-lab" href="witness.html">亲手验算 <span>↗</span></a></div>
+</div>
+<div class="playbill">
+<div class="linehead"><span>放 映 目 录</span><b></b><span class="format">三部原片　·　4K　/　24 FPS</span><button id="trailer"><span aria-hidden="true">▶</span>　宣传片</button><button id="example" title="演示王台按 Y 发令的实算镜头"><span aria-hidden="true">▶</span>　发令演示　1 ＋ 0</button></div>
+<div class="choices">
+<button class="choice" data-film="0" aria-pressed="true" aria-label="选择万旗，80 秒，一镜到底">
+<img src="Showcase/River.png" alt=""><span class="num">01</span><span class="movie"><strong>万旗</strong><small>从一人到整座大阵</small></span><time>01∶20</time></button>
+<button class="choice" data-film="1" aria-pressed="false" aria-label="选择天枢，80 秒，十四个镜头">
+<img src="Showcase/TianShu.png" alt=""><span class="num">02</span><span class="movie"><strong>天枢</strong><small>一次加法，五十排接力</small></span><time>01∶20</time></button>
+<button class="choice" data-film="2" aria-pressed="false" aria-label="选择一位之差，56 秒，三日推演">
+<img src="Showcase/Epoch.png" alt=""><span class="num">03</span><span class="movie"><strong>一位之差</strong><small>微小的改动，分岔的星轨</small></span><time>00∶56</time></button>
+</div>
+</div>
+</section>
+</main>
+<dialog class="theater" id="theater" aria-labelledby="movie-title">
+<div class="screen">
+<div class="filmhead row"><div class="flex"><span class="rubric" id="movie-title">万旗</span><span class="note" id="movie-cuts"></span></div>
+<div class="flex"><div class="switch"><button id="fullhd" aria-pressed="true">1080p</button><button id="ultra" aria-pressed="false">4K</button></div><button class="close" data-close aria-label="关闭放映">×</button></div></div>
+<video id="feature" controls playsinline preload="none" aria-label="放映"></video>
+<div class="row after"><div class="chap" id="cue"></div><a id="open-film" class="textlink" href="Film/River_1080p.mp4" target="_blank" rel="noopener">打开原片 <span>↗</span></a></div>
+<div class="hint" id="play-state" role="status"></div>
+</div>
+</dialog>

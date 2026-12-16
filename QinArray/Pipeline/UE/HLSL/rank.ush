@@ -1,0 +1,17 @@
+float value=lerp(signals.g,signals.r,step(.5,progress));
+float light=lerp(1.-value,value,Swap)*active;
+float weave=.80+.17*sin(phase+UV.y*1.8+UV.x*6.7)+.06*sin(UV.x*26.);
+float3 silk=lerp(float3(.022,.021,.024),float3(.73,.632,.46),light)*weave;
+float border=step(.031,min(min(UV.x,1.-UV.x),min(UV.y,1.-UV.y)));
+silk=lerp(silk*.60,silk,border);
+float3 visible=lerp(VC*lerp(.35,1.,saturate(P.z*.006)),silk,fly);
+Glow=(float3(.44,.28,.14)*light*weave+float3(.009,.006,.004))*fly;
+float range=length(P-Eye)*.01;
+float distant=smoothstep(130.,980.,range);
+float scatter=lerp(.016,.061,distant);
+float thread=frac(q.x*.719+q.y*.572);
+float glint=pow(max(0.,sin(phase*.16+thread*93.)),6.);
+Glow+=fly*float3(.147,.088,.044)*smoothstep(56.,231.,range)*(.26+.51*light+glint);
+Glow+=float3(.017,.013,.009)*distant;
+Glow+=float3(1.,.83,.66)*scatter*(1.-light*.43);
+return visible;

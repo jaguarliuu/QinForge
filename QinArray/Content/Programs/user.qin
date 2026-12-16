@@ -1,0 +1,25 @@
+; 天枢 · 竹简
+; 这个例子以反复加法计算 7 × 9，每一次 OUT 都会向北传信。
+; 保存之后在程序页按 F9 重新装入，再按 Enter 运行。
+LDI 7
+STA factor
+LDI 9
+STA count
+LDI 0
+STA total
+
+next: LDA total
+ADD factor
+STA total
+OUT
+LDA count
+SUBI 1
+STA count
+JNZ next
+LDA total
+HLT
+
+ORG 240
+factor: BYTE 0
+count: BYTE 0
+total: BYTE 0

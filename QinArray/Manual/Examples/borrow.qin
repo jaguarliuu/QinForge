@@ -1,0 +1,9 @@
+; 先做 0 - 1。借位，得到 255。再加 1 进位，得到 0。
+LDI 0
+SUBI 1
+OUT
+JNC borrowed
+HLT
+borrowed: ADDI 1
+OUT
+HLT

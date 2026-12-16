@@ -1,0 +1,86 @@
+// An independent observation mode for the integer orbits. Angular sizes
+// are illustrative. Coordinates are projections of the three RAM pairs.
+if(Transit>.5){
+    struct QinLight {
+        float random(float2 uv){
+            float3 p=frac(uv.xyx*float3(.1031,.103,.0973));
+            p+=dot(p,p.yzx+33.33);
+            return frac((p.x+p.y)*p.z);
+        }
+        float noise(float2 uv){
+            float2 cell=floor(uv),t=frac(uv);
+            t=t*t*(3.-2.*t);
+            return lerp(lerp(random(cell),random(cell+float2(1,0)),t.x),
+                lerp(random(cell+float2(0,1)),random(cell+1.),t.x),t.y);
+        }
+        float granulation(float2 uv){
+            float v=0.,amp=.52;
+            [unroll]for(int k=0;k<4;++k){
+                v+=noise(uv)*amp; amp*=.55;
+                uv=mul(float2x2(1.76,1.22,-1.22,1.76),uv)+float2(37.2,.57);
+            }
+            return v;
+        }
+    } f;
+    float3 eye=-Cam;
+    float h=asin(clamp(eye.z,-1.,1.));
+    float a=atan2(eye.y,eye.x);
+    float p=a-2.28;
+    float e=max(.007,h*.78+.021);
+    float3 cloudy=Backdrop.SampleLevel(BackdropSampler,float3(cos(p)*cos(e),sin(p)*cos(e),sin(e)),
+       3.*(1.-smoothstep(.018,.093,h))).rgb;
+    float height=saturate(eye.z);
+    float ash=dot(cloudy,float3(.27,.62,.11));
+    float2 veilUV=float2(eye.y+eye.x*.56,eye.z*1.68-.013)*4.;
+    float curl=f.noise(veilUV*1.3);
+    float grain=f.granulation(veilUV*2.7+curl*.58);
+    float detail=.68*grain+.32*curl;
+    float cloud=saturate(.39+.39*log2(max(ash,.01))+(detail-.5)*.56);
+    float cloudEdge=smoothstep(.42,.78,detail+.12*(1.-height));
+    float veil=smoothstep(.04,.69,cloud);
+    float3 zenith=float3(.014,.057,.13);
+    float3 horizon=float3(.314,.246,.215);
+    float3 air=lerp(zenith,horizon,exp(-5.8*height));
+    float3 color=air*(.45+1.32*cloud);
+    color+=float3(.131,.21,.33)*cloud*cloud;
+    color+=float3(.052,.091,.142)*cloudEdge*cloud;
+    color*=.93+.12*grain;
+    color*=1.-.3*smoothstep(.38,.76,h);
+    color+=float3(.29,.135,.067)*exp(-8.*height);
+    float3 axes[3]={GoldSun,JadeSun,CinnabarSun};
+    float3 tints[3]={float3(1.,.47,.115),float3(.35,.712,1.),float3(1.,.143,.036)};
+    float sizes[3]={.0364,.0164,.0275};
+    float powers[3]={1.,.67,.71};
+    [unroll]for(int k=2;k>=0;--k){
+        float3 s=normalize(axes[k]);
+        float dist=length(eye-s);
+        float d=dist/sizes[k];
+        float direct=smoothstep(-.13,.069,s.z);
+        float3 sun=tints[k];
+        float shadow=1.-veil;
+        float3 red=float3(1.,.48,.225);
+        sun=lerp(sun,sun*red,.75*exp(-6.*height));
+        float halo=exp(-4.05*dist)*(.52+.64*shadow)+1.83*exp(-12.*dist)*(.47+.91*cloud);
+        float airPrism=.71+.57*cloudEdge+.34*cloud;
+        color+=sun*powers[k]*direct*((.38+cloud*.93)*halo*airPrism+1.18*exp(-5.*abs(d-1.)));
+        [branch]if(d<1.97){
+            float3 tangent=normalize(cross(float3(0.,0.,1.),s));
+            float2 xy=float2(dot(tangent,eye),dot(cross(s,tangent),eye))/sizes[k];
+            float limb=sqrt(saturate(1.-d*d));
+            float2 surface=xy/(.6+.4*limb);
+            surface+=float2(.006*SkyTime,.002*SkyTime)+24.34*k;
+            float spot=f.granulation(surface*7.+.65*f.noise(surface*3.));
+            float flare=f.noise(xy*8.+1.67*k);
+            float filaments=pow(saturate(spot*.94+.12*flare),3.);
+            float prominences=exp(-12.*abs(d-.993))*smoothstep(0.,.39,flare)*(.25+filaments*3.05);
+            color+=sun*(.28+veil)*2.*prominences;
+            float3 hot=lerp(sun,sqrt(sun),limb*.79+spot*.09);
+            float visible=(.71+.29*veil)*(.78+.22*cloudEdge);
+            float3 disk=hot*(.5+.98*limb)*(8.3+25.*filaments+2.6*spot);
+            color=lerp(color,disk*visible,1.-smoothstep(.984,1.014,d));
+        }
+    }
+    color=lerp(color,horizon,saturate(-eye.z*15.));
+    return color*Brightness;
+}
+

@@ -1,0 +1,24 @@
+{
+  "source": "https://polyhaven.com/a/old_sandstone_02",
+  "license": "CC0",
+  "authors": {
+    "Dimitrios Savva": "All"
+  },
+  "files": {
+    "Diffuse": {
+      "size": 3149934,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_sandstone_02/old_sandstone_02_diff_2k.jpg",
+      "md5": "a9ffa9168384297e720cbe0bb7de9c0a"
+    },
+    "nor_dx": {
+      "size": 4086256,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_sandstone_02/old_sandstone_02_nor_dx_2k.jpg",
+      "md5": "2dd2bc3a726030f38d30a0be4ce6c153"
+    },
+    "arm": {
+      "size": 2754193,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_sandstone_02/old_sandstone_02_arm_2k.jpg",
+      "md5": "71c58e41fd5023c7d1a7a920d152cf8a"
+    }
+  }
+}

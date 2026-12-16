@@ -1,0 +1,21 @@
+LDI 0
+STA lo
+LDI 1
+STA hi
+OUT
+loop: LDA lo
+ADD hi
+JC done
+OUT
+STA tmp
+LDA hi
+STA lo
+LDA tmp
+STA hi
+JMP loop
+done: LDA hi
+HLT
+ORG 240
+lo: BYTE 0
+hi: BYTE 0
+tmp: BYTE 0

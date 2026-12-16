@@ -1,0 +1,7 @@
+; 从只读旗阵取第 5 项 0xA2。交换半字节，得 0x2A。
+LDI 5
+ROM
+SWAP
+OUT
+HLT
+TABLE 5 0xA2

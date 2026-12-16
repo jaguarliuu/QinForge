@@ -1,0 +1,18 @@
+LDI 10
+STA n
+LDI 0
+STA s
+loop: LDA s
+ADD n
+STA s
+OUT
+LDA n
+SUBI 1
+STA n
+JNZ loop
+LDA s
+OUT
+HLT
+ORG 240
+n: BYTE 0
+s: BYTE 0

@@ -1,0 +1,24 @@
+{
+  "source": "https://polyhaven.com/a/clay_plaster",
+  "license": "CC0",
+  "authors": {
+    "Amal Kumar": "All"
+  },
+  "files": {
+    "Diffuse": {
+      "size": 1621557,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_plaster/clay_plaster_diff_2k.jpg",
+      "md5": "8e16660ba21ffad2e5fb93282b28015b"
+    },
+    "nor_dx": {
+      "size": 3202797,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_plaster/clay_plaster_nor_dx_2k.jpg",
+      "md5": "d583a62673ffd6098e50c2d4f654bdd8"
+    },
+    "arm": {
+      "size": 1449174,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_plaster/clay_plaster_arm_2k.jpg",
+      "md5": "45214e98f5ccd2a9525b679ef47fbce3"
+    }
+  }
+}

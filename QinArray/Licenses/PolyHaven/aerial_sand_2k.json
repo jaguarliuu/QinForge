@@ -1,0 +1,24 @@
+{
+  "source": "https://polyhaven.com/a/aerial_sand",
+  "license": "CC0",
+  "authors": {
+    "Rob Tuytel": "All"
+  },
+  "files": {
+    "Diffuse": {
+      "size": 1790070,
+      "md5": "5071857be3645fec2f85b49e4112199f",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_sand/aerial_sand_diff_2k.jpg"
+    },
+    "nor_dx": {
+      "size": 2639180,
+      "md5": "8d3ec33fca282b3290b13dfb8b931177",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_sand/aerial_sand_nor_dx_2k.jpg"
+    },
+    "arm": {
+      "size": 718127,
+      "md5": "b80407b993254ca9997e1e16561df594",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_sand/aerial_sand_arm_2k.jpg"
+    }
+  }
+}

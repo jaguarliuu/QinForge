@@ -1,0 +1,23 @@
+// Map azimuth +25 deg, altitude +8 deg to the sun in the measured HDRI.
+float3 D = -Cam;
+float3 S = float3(.897487,.418506,.139173);
+float a = -1.2980;
+float h = asin(clamp(D.z,-1.,1.));
+float phi = atan2(D.y,D.x)+a;
+float v = h - .0559 * saturate(1.25-abs(h));
+v=lerp(.018+.17*h,v,smoothstep(.039,.13,h));
+v=max(.009,v);
+float3 ray = float3(cos(phi)*cos(v),sin(phi)*cos(v),sin(v));
+float3 sky = Backdrop.SampleLevel(BackdropSampler,ray,4.64*(1.-smoothstep(.018,.113,h))).rgb;
+float proximity=length(D-S);
+float horizon=exp(-11.0*max(D.z,0.0));
+float l=dot(sky,float3(.27,.6,.13));
+sky = lerp(l.xxx,sky,.89);
+sky = pow(max(.0001,sky),float3(1.45,1.6,1.66));
+sky *= float3(1.2,.94,.83) * (1.-.81*smoothstep(.04,.31,h));
+float3 base=float3(5.0,3.05,1.82);
+sky*=lerp(float3(.92,.991,1.15),float3(1.,.994,.949),smoothstep(-.48,.89,dot(S,D)));
+sky=lerp(sky,base,min(.87,.79*horizon));
+sky+=float3(1,.60,.24)*(1.3*exp(-4.8*proximity)+10*exp(-35.*proximity)+45*(1.-smoothstep(.009,.013,proximity)));
+sky=lerp(sky,base,saturate(-D.z*17.));
+return sky*Brightness*.78;

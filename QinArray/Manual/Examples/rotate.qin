@@ -1,0 +1,6 @@
+LDI 1
+loop: OUT
+SHL
+JNC loop
+LDI 1
+JMP loop

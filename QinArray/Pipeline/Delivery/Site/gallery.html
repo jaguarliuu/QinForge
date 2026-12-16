@@ -1,0 +1,19 @@
+<main id="start" class="page">
+<div class="filmstrip" id="strip" aria-label="十个机位"></div>
+<section class="folio">
+<button id="enlarge" aria-label="放大画面"><img id="print" src="Portfolio/Court_A115.png" alt="君临"><span aria-hidden="true">⤢</span></button>
+<aside>
+<div class="rubric">Blender　/　Cycles</div>
+<div class="subject"><span id="letter">A</span><h1 id="photo-title">君临</h1></div>
+<p id="description"></p>
+<dl class="receipt"><dt>机位</dt><dd id="camera"></dd><dt>帧号</dt><dd id="moment"></dd><dt>画幅</dt><dd>3840 × 2160</dd><dt>采样</dt><dd>88</dd></dl>
+<div class="tour"><button id="prev" aria-label="前一个机位">←</button><span id="pageno"></span><button id="next" aria-label="下一个机位">→</button></div>
+<div class="row gallerylinks"><a class="textlink" id="original" href="Portfolio/Court_A115.png" target="_blank" rel="noopener">查看原图 <span>↗</span></a><a class="textlink" id="save" href="Portfolio/Court_A115.png" download>保存 PNG ↓</a></div>
+</aside></section>
+<div class="foot"><span>方向键切换机位。按空格放大，再点画面查看原始尺寸。</span><a href="manual.html#production">打开 Blender 母版说明　→</a></div>
+</main>
+<dialog class="lightbox" id="lightbox" aria-label="原尺寸画面">
+<div class="viewbar"><button id="zoom" class="btn">原始尺寸</button><span id="largecaption"></span>
+<div class="flex"><button class="close" id="less" aria-label="前一个机位">‹</button><button class="close" id="more" aria-label="下一个机位">›</button><button class="close" data-close aria-label="退出放大">×</button></div></div>
+<div id="pan" tabindex="0"><img id="large" alt=""></div>
+</dialog>

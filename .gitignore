@@ -1,0 +1,34 @@
+# Generated locally by UE, IDEs and Python
+.vs/
+.idea/
+.vscode/
+**/Binaries/
+**/Build/
+**/DerivedDataCache/
+**/Intermediate/
+**/Saved/
+**/__pycache__/
+*.py[cod]
+*.pdb
+*.obj
+*.log
+*.sln
+*.suo
+*.VC.db
+*.user
+*.code-workspace
+*.blend[0-9]
+*.bgra
+*.dmp
+.env
+.DS_Store
+Thumbs.db
+# Downloaded and generated data
+/Out/
+/Runtime/
+/Art/
+/Trailer/
+/QinEngine/03_Exports/
+/QinArray/_Local/
+/QinArray/Content/Developers/
+/QinArray/Content/Collections/

@@ -1,0 +1,25 @@
+{
+  "source": "https://polyhaven.com/a/quatrefoil_jacquard_fabric",
+  "license": "CC0",
+  "authors": {
+    "colormass": "Photography",
+    "Rico Cilliers": "Processing"
+  },
+  "files": {
+    "Diffuse": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_diff_2k.jpg",
+      "md5": "1e3d6ff60bdf57bf4f8b92e17a287d62",
+      "size": 2631567
+    },
+    "nor_dx": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_nor_dx_2k.jpg",
+      "md5": "b180ad027886d6d0057856b72c241ed1",
+      "size": 4205744
+    },
+    "arm": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_arm_2k.jpg",
+      "md5": "4a069b8bae64d9617379cc2e3a4bf872",
+      "size": 4712310
+    }
+  }
+}

@@ -1,0 +1,11 @@
+float fly=step(1.5,UV2.x);
+float2 q=float2(P.y*.01+3000.,P.x*.01)-float2(.556,.264)*(fly*UV2.y);
+float2 tile=floor(q/float2(100.,120.));
+float2 local=saturate((frac(q/float2(100.,120.))-.028)/.944);
+float2 texel=(10.*tile+min(9.,floor(local*10.))+.5)/float2(600.,500.);
+float4 signals=Flags.SampleLevel(FlagsSampler,texel,0);
+float fraction=(Now-(signals.b*255.+256.*signals.a*255.)*.02);
+float since=(fraction<-.01?fraction+1310.72:fraction)-.02*frac(local.y*10.);
+float progress=smoothstep(.002,.098,since);
+float active=1.-smoothstep(Sweep-95.,Sweep+35.,q.y+abs(q.x-3000.)*.27);
+float phase=q.x*.93+q.y*.64+2.41*Now;
