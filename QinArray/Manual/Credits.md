@@ -33,6 +33,6 @@
 
 页面与引擎界面使用[霞鹜文楷](https://github.com/lxgw/LxgwWenKai)。Copyright 2021–2026 LXGW，Copyright 2020 The Klee Project Authors。[SIL Open Font License 1.1 全文](../Licenses/OFL.txt)随交付包保留。
 
-建模及渲染使用 Blender 与 Cycles。三维交互与实时影片使用 Unreal Engine 5.9。[Windows 版组件声明](../Windows/NOTICES.txt)由引擎打包生成。声音由 Python 合成，引擎负责实时混音，影片使用 FFmpeg 编码。上面列出的第三方素材声明分别对应各自的文件。
+建模及渲染使用 Blender 与 Cycles。三维交互与实时影片使用 Unreal Engine 5.9。[Windows 版组件声明](../../Docs/Downloads.md#试玩版)由引擎打包生成。声音由 Python 合成，引擎负责实时混音，影片使用 FFmpeg 编码。上面列出的第三方素材声明分别对应各自的文件。
 
 页面打开后可断网使用。仅当主动点击本卷的外部来源链接时，浏览器才会访问相应网站。

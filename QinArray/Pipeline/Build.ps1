@@ -2,16 +2,32 @@
 param(
     [ValidateSet('Console','Tests','Editor','Inventory','Development','Shipping')]
     [string]$Target='Tests',
-    [string]$Bulk=$(if($env:QIN_BULK){$env:QIN_BULK}else{(Join-Path $PSScriptRoot '..\..\Out')}),
-    [string]$Engine=$(if($env:QIN_ENGINE){$env:QIN_ENGINE}else{"$HOME\Epic Games\UE_5.9\Engine"}),
+    [string]$Bulk=$env:QIN_BULK,
+    [string]$Engine=$env:QIN_ENGINE,
     [ValidatePattern('^[A-Za-z0-9_-]{1,48}$')]
     [string]$Name=('Run_'+(Get-Date -Format yyyyMMdd_HHmmss_fff))
 )
 # Each invocation writes to a fresh destination. No staging inside the live release.
 $ErrorActionPreference='Stop'
+# In Windows PowerShell 5.1 -File, PSScriptRoot may be empty during parameter binding.
+if (!$Bulk) { $Bulk=Join-Path $PSScriptRoot '..\..\Out' }
+if ($Target -notin @('Console','Tests')) {
+    if (!$Engine) {
+        foreach ($candidate in @("$env:ProgramFiles\Epic Games\UE_5.9\Engine","$HOME\Epic Games\UE_5.9\Engine")) {
+            if (Test-Path -LiteralPath "$candidate\Build\BatchFiles\Build.bat" -PathType Leaf) {
+                $Engine=$candidate
+                break
+            }
+        }
+    }
+    if (!$Engine -or !(Test-Path -LiteralPath "$Engine\Build\BatchFiles\Build.bat" -PathType Leaf)) {
+        throw 'UE 5.9 not found. Set -Engine or QIN_ENGINE to the Engine folder containing Build and Binaries.'
+    }
+    $Engine=(Get-Item -LiteralPath $Engine).FullName
+}
 $Project=(Get-Item -LiteralPath (Join-Path $PSScriptRoot '..\QinArray.uproject')).FullName
 $Root=Split-Path -Parent $Project
-$Bulk=[IO.Path]::GetFullPath($Bulk)
+$Bulk=$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Bulk)
 $dest=Join-Path $Bulk "Build\$Name"
 if(Test-Path -LiteralPath $dest){throw "Choose a new -Name. Directory already exists: $dest"}
 $env:QIN_BULK=$Bulk

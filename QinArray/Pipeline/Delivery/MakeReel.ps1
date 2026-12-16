@@ -7,10 +7,11 @@ param(
     [Parameter(ParameterSetName='Calc')][ValidateRange(0,255)][int]$B=29,
     [string]$Blender="$env:ProgramFiles\Blender Foundation\Blender 5.2\blender.exe",
     [string]$Folder='',
-    [string]$Master=(Join-Path $PSScriptRoot '..\Blender\TS_Court.blend')
+    [string]$Master
 )
 # The full read-after-save test runs in a separate process with the master closed.
 $ErrorActionPreference='Stop'
+if (!$Master) { $Master=Join-Path $PSScriptRoot '..\Blender\TS_Court.blend' }
 $cli=(Get-Item -LiteralPath "$PSScriptRoot\TianShuCLI.exe").FullName
 $scriptFile=(Get-Item -LiteralPath "$PSScriptRoot\retape.py").FullName
 $masterFile=(Get-Item -LiteralPath $Master).FullName

@@ -1,0 +1,6 @@
+QTF1 132 epochs @ 3 frames per epoch / 226 SUBI 173 = 53. Packets=3. Faults=0.
+Full CPU replay agrees with the original. SHA256 30F1F53B0F715DB48466C32FEF27D7E7FCDE93FFCC9D5CA423B00ACCFB5721B3
+QTF1 SUB 226 173 = 53 C 1 Z 0 verified rows 150
+PASS: 2,100,000 packed words, 19 evaluated snapshots and 8 dials
+QTF1 SUB 226 173 = 53 C 1 Z 0 verified rows 150
+PASS: 2,100,000 packed words, 19 evaluated snapshots and 8 dials

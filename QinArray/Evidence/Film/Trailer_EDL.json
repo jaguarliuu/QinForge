@@ -1,0 +1,130 @@
+[
+  {
+    "source": "Day.mp4",
+    "label": "入阵",
+    "sourceIn": 0,
+    "sourceOutExclusive": 114,
+    "timelineIn": 0,
+    "timelineOutExclusive": 114
+  },
+  {
+    "source": "Day.mp4",
+    "label": "绕台",
+    "sourceIn": 132,
+    "sourceOutExclusive": 228,
+    "timelineIn": 114,
+    "timelineOutExclusive": 210
+  },
+  {
+    "source": "Day.mp4",
+    "label": "朝仪",
+    "sourceIn": 246,
+    "sourceOutExclusive": 354,
+    "timelineIn": 210,
+    "timelineOutExclusive": 318
+  },
+  {
+    "source": "Day.mp4",
+    "label": "冕旒",
+    "sourceIn": 366,
+    "sourceOutExclusive": 426,
+    "timelineIn": 318,
+    "timelineOutExclusive": 378
+  },
+  {
+    "source": "River_UHD.mp4",
+    "label": "异或门",
+    "sourceIn": 42,
+    "sourceOutExclusive": 336,
+    "timelineIn": 378,
+    "timelineOutExclusive": 672
+  },
+  {
+    "source": "Day.mp4",
+    "label": "前排举旗",
+    "sourceIn": 564,
+    "sourceOutExclusive": 636,
+    "timelineIn": 672,
+    "timelineOutExclusive": 744
+  },
+  {
+    "source": "River_UHD.mp4",
+    "label": "发令",
+    "sourceIn": 612,
+    "sourceOutExclusive": 780,
+    "timelineIn": 744,
+    "timelineOutExclusive": 912
+  },
+  {
+    "source": "Day.mp4",
+    "label": "中央总线",
+    "sourceIn": 660,
+    "sourceOutExclusive": 744,
+    "timelineIn": 912,
+    "timelineOutExclusive": 996
+  },
+  {
+    "source": "TianShu_UHD.mp4",
+    "label": "八位加法",
+    "sourceIn": 1236,
+    "sourceOutExclusive": 1452,
+    "timelineIn": 996,
+    "timelineOutExclusive": 1140
+  },
+  {
+    "source": "River_UHD.mp4",
+    "label": "升空",
+    "sourceIn": 906,
+    "sourceOutExclusive": 1050,
+    "timelineIn": 1140,
+    "timelineOutExclusive": 1212
+  },
+  {
+    "source": "River_UHD.mp4",
+    "label": "五十排阵纹",
+    "sourceIn": 1050,
+    "sourceOutExclusive": 1446,
+    "timelineIn": 1212,
+    "timelineOutExclusive": 1344
+  },
+  {
+    "source": "River_UHD.mp4",
+    "label": "回读",
+    "sourceIn": 1464,
+    "sourceOutExclusive": 1848,
+    "timelineIn": 1344,
+    "timelineOutExclusive": 1536
+  },
+  {
+    "source": "Day.mp4",
+    "label": "浑仪",
+    "sourceIn": 462,
+    "sourceOutExclusive": 546,
+    "timelineIn": 1536,
+    "timelineOutExclusive": 1620
+  },
+  {
+    "source": "Night.mp4",
+    "label": "星轨",
+    "sourceIn": 180,
+    "sourceOutExclusive": 240,
+    "timelineIn": 1620,
+    "timelineOutExclusive": 1680
+  },
+  {
+    "source": "Night.mp4",
+    "label": "三日同天",
+    "sourceIn": 28,
+    "sourceOutExclusive": 136,
+    "timelineIn": 1680,
+    "timelineOutExclusive": 1788
+  },
+  {
+    "source": "Day.mp4",
+    "label": "天枢",
+    "sourceIn": 756,
+    "sourceOutExclusive": 888,
+    "timelineIn": 1788,
+    "timelineOutExclusive": 1920
+  }
+]

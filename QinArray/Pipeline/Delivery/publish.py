@@ -12,13 +12,28 @@ def write(p,text):
     if not p.exists() or read(p)!=text.strip():
         p.parent.mkdir(exist_ok=True,parents=True)
         p.write_text(text.strip()+'\n',encoding='utf8',newline='\n')
+local_links={
+    '../../Demo/index.html': '../array.html',
+    '../../Docs/Downloads.md#witness': '../witness.html',
+    '../../Docs/Downloads.md#cameras': '../gallery.html',
+    '../../Docs/Downloads.md#order': '../Film/Order/River_1080p.mp4',
+    '../../Docs/Downloads.md#离线展厅': '../Film/Order/River_UHD.mp4',
+    'https://github.com/jaguarliuu/QinForge/releases/download/v1.2.0/QinForge-Trailer-1080p.mp4': '../Film/TianShu_Trailer_1080p.mp4',
+    '../../Docs/Downloads.md#trailer': '../Film/TianShu_Trailer_UHD.mp4',
+    '../../Docs/Downloads.md#试玩版': '../Windows/NOTICES.txt',
+}
 def make_manual():
     md=MarkdownIt("commonmark",{'html':False,'typographer':False}).enable('table')
     nav=[];parts=[]
     for i,(name,label) in enumerate([('UserGuide','游览与实算'),('Assembly','编写竹简'),('Production','制作与重建'),('Performance','性能实测'),('Credits','创作与来源')]):
         key=name.lower()
         link=(dest/'Guide'/f'{name}.md')
-        text=read(project/'Manual'/f'{name}.md');write(link,text)
+        text=read(project/'Manual'/f'{name}.md')
+        # Convert the GitHub guide to portable, offline links for the bundled manual.
+        text=re.sub(r'^> Git .+?\n\n', '', text, flags=re.MULTILINE)
+        for source, target in local_links.items():
+            text=text.replace(f']({source})',f']({target})')
+        write(link,text)
         compiled=md.render(text)
         compiled=re.sub(r'<a href="(https://[^"]+)">',r'<a href="\1" target="_blank" rel="noopener noreferrer">',compiled)
         compiled=re.sub(r'href="(\w+)\.md"',lambda m:'href="#'+m[1].lower()+'"',compiled)

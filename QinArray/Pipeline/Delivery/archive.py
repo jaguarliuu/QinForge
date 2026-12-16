@@ -40,7 +40,7 @@ def sources():
     yield from ( (f,'QinArray/'+p) for f,p in collect(project,['Config','Content','Manual','Pipeline','Source','Tests'],['QinArray.uproject','README.md']) )
     docs='00_Documentation/CH_SOL_001/'
     meta=[docs+m for m in ('credits.json','LICENSE.ASSETS.md','MPFB-LICENSE.md','middleage_asian_male.mhmat','Sources.md')]
-    yield project/'Manual/Flagbearer.md','QinEngine/'+docs+'README.md'
+    yield project.parent/'QinEngine'/docs/'README.md','QinEngine/'+docs+'README.md'
     for f,p in collect(project.parent/'QinEngine',['02_Blender/Scripts/Flagbearer','03_Exports/CH_SOL_001'],[*meta,'01_ConceptArt/C04.png']):
         yield f,'QinEngine/'+p
 def supply(base):

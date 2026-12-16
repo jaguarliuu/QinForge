@@ -1,5 +1,7 @@
 # 制作、换卷与复现
 
+> Git 用户请先看[分包安装说明](../../Docs/Downloads.md)。文中的交付目录是 `Runtime\v1.2.0\QinForge`。运行游戏只需 Game，离线放映、验算和换卷使用 Gallery。
+
 天枢有三种观察同一计算的方法。Windows 版运行旗阵和指令，可以写程序、改内存、干预旗手。网页的阵图独立实现九种八位直接运算。Blender 母版用几何节点重放一次实算留下的旗色和铜盘变化。三部原片、一部自选题演示和一支宣传片来自 UE5，机位册来自 Blender。
 
 ## Blender 母版
@@ -11,11 +13,11 @@
 3. I、J 机位单独演示三人异或门。第 40、136、232、328 帧输出依次为 0、1、0、1。该示范独立循环，换卷时只改变大阵、接收盘和时间标记。
 4. 时间范围 1 至 396，24 fps，合计 16.5 秒。每个百人组用 7 个整数字段保存 132 拍。每拍三帧。视口默认用 30 万个面看旗色，渲染时自动换成实例。不要对整阵执行实例实体化。检查脚本曾在两帧逐一核对 30 万个实例的实际状态。
 
-[机位册](../gallery.html) 可直接查看原始 PNG。母版相机 A 王台、B 朝仪、C 铜盘、D 全阵、E 中枢、F 浑仪、G 宫阙、H 冕旒、I 异或门、J 输出兵。
+[机位册](../../Docs/Downloads.md#cameras) 可直接查看原始 PNG。母版相机 A 王台、B 朝仪、C 铜盘、D 全阵、E 中枢、F 浑仪、G 宫阙、H 冕旒、I 异或门、J 输出兵。
 
 ## QTF 导出与换卷
 
-最便捷的方法是打开[离线阵图](../array.html)，选算式、输入 A 和 B、发令。可播放、拖动或直接点“收 Y”。点“导出 Blender 轨迹”，再把下载的 QTF 文件放在交付目录。以下命令在交付目录执行。第一行直接由 C++ 计算并另存一卷。第二行以网页算出的 `1 + 0` 为例。两个方法任选其一。
+最便捷的方法是打开[离线阵图](../../Demo/index.html)，选算式、输入 A 和 B、发令。可播放、拖动或直接点“收 Y”。点“导出 Blender 轨迹”，再把下载的 QTF 文件放在交付目录。以下命令在交付目录执行。第一行直接由 C++ 计算并另存一卷。第二行以网页算出的 `1 + 0` 为例。两个方法任选其一。
 
 ```powershell
 .\Tools\MakeReel.ps1 -Op xor -A 169 -B 101
@@ -108,7 +110,7 @@ python .\Tools\optical.py .\Evidence\Order --movies .\Film\Order
 
 ## 宣传片与剪辑工程
 
-《天枢 · 万旗》长 80 秒。[分享版](../Film/TianShu_Trailer_1080p.mp4)与 [4K 版](../Film/TianShu_Trailer_UHD.mp4)使用同一版剪辑。新录的八条白昼轨迹在 `Source/QinArray/QinOverture.cpp` 里。三人异或门、王台举手、阵纹与 42 的回读来自《万旗》原片，逐位加法取自《天枢》。部分镜头加快了速度。三日同天的画面用原推演场景重新录制。
+《天枢 · 万旗》长 80 秒。[分享版](https://github.com/jaguarliuu/QinForge/releases/download/v1.2.0/QinForge-Trailer-1080p.mp4)与 [4K 版](../../Docs/Downloads.md#trailer)使用同一版剪辑。新录的八条白昼轨迹在 `Source/QinArray/QinOverture.cpp` 里。三人异或门、王台举手、阵纹与 42 的回读来自《万旗》原片，逐位加法取自《天枢》。部分镜头加快了速度。三日同天的画面用原推演场景重新录制。
 
 [剪辑表](../Evidence/Film/Trailer_EDL.json)以 24 帧为一秒，包含入点，排除出点。工程包 `Trailer` 保存日夜两条无字母片、配乐、字幕和剪辑表。`Pipeline/Trailer` 内的 `valley.py` 合成配乐，`edit.py` 按帧剪辑并生成文字，`inspect_media.py` 检查编码、切点和声音同步。需要支持 libass 与 libx264 的 FFmpeg。
 
@@ -125,7 +127,7 @@ python .\Pipeline\Trailer\inspect_media.py ..\Trailer\NewCut 1080p
 
 `TianShu_Windows.zip` 是完整可用包。源程序与美术分开保存。解压 Windows 版后，可在其中运行 `.\Tools\Verify.ps1` 按 `Integrity.sha256` 逐文件检查内容。它检查发行文件有无变化，不检验发布者身份，也不处理新建的个人资料。把 `TianShu_Source.zip` 解到空目录，例如 `D:\TS\Studio`。保持 `QinArray` 与 `QinEngine` 两目录同级。后者只收录基础旗手所需资料。把 `TianShu_Art.zip` 解到 `D:\TS`，得到 `D:\TS\Art`。源工程已有完整 Content，运行或改代码无需重新导入美术。
 
-推荐先在新目录编译。Windows 版使用 UE 5.9 和 Visual Studio 2022 C++ x64 工具。用 `-Engine` 指定含 Binaries 和 Build 的 Engine 文件夹。脚本默认使用本机用户目录的 `Epic Games\UE_5.9\Engine`。以下命令从恢复后的 QinArray 目录执行。
+推荐先在新目录编译。Windows 版使用 UE 5.9 和 Visual Studio 2022 C++ x64 工具。用 `-Engine` 指定含 Binaries 和 Build 的 Engine 文件夹。未指定引擎时，脚本先在 Program Files 下查找，再查找用户目录下的 `Epic Games\UE_5.9\Engine`。以下命令从恢复后的 QinArray 目录执行。
 
 ```powershell
 $env:QIN_BULK = 'D:\TS'

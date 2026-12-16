@@ -1,0 +1,6 @@
+QTF1 132 epochs @ 3 frames per epoch / 1 ADDI 0 = 1. Packets=3. Faults=0.
+Full CPU replay agrees with the original. SHA256 FEC4D25E9DBF6879964F68B6EED35F6BD7103F3EDFFC6EB99DF0832E07134515
+QTF1 ADD 1 0 = 1 C 0 Z 0 verified rows 150
+PASS: 2,100,000 packed words, 19 evaluated snapshots and 8 dials
+QTF1 ADD 1 0 = 1 C 0 Z 0 verified rows 150
+PASS: 2,100,000 packed words, 19 evaluated snapshots and 8 dials

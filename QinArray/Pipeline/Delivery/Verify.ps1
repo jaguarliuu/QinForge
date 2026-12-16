@@ -1,7 +1,8 @@
 # Portable integrity check for the shipped payload. Supports Windows PowerShell 5.1.
 [CmdletBinding()]
-param([string]$Root=(Join-Path $PSScriptRoot '..'))
+param([string]$Root)
 $ErrorActionPreference='Stop'
+if (!$Root) { $Root=Join-Path $PSScriptRoot '..' }
 $dir=(Get-Item -LiteralPath $Root).FullName.TrimEnd('\')+'\'
 $manifest=Join-Path $dir 'Integrity.sha256'
 $records=Get-Content -Encoding UTF8 -LiteralPath $manifest

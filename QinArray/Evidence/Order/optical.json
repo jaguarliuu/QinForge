@@ -1,0 +1,200 @@
+{
+  "status": "PASS",
+  "cells": 51956,
+  "reads": [
+    {
+      "file": "order_00_fractal.png",
+      "width": 1600,
+      "zone": "fractal",
+      "word": 1,
+      "cells": 3000,
+      "mismatch": 0,
+      "minimum_margin": 8.0,
+      "population": 616
+    },
+    {
+      "file": "order_01_fractal.png",
+      "width": 1600,
+      "zone": "fractal",
+      "word": 0,
+      "cells": 3000,
+      "mismatch": 0,
+      "minimum_margin": 8.0,
+      "population": 664
+    },
+    {
+      "file": "order_02_fractal.png",
+      "width": 1600,
+      "zone": "fractal",
+      "word": 0,
+      "cells": 3000,
+      "mismatch": 0,
+      "minimum_margin": 8.0,
+      "population": 664
+    },
+    {
+      "file": "order_03_fractal.png",
+      "width": 1600,
+      "zone": "fractal",
+      "word": 53,
+      "cells": 3000,
+      "mismatch": 0,
+      "minimum_margin": 8.0,
+      "population": 1374
+    },
+    {
+      "file": "order_00_answer.png",
+      "width": 1600,
+      "zone": "answer",
+      "word": 1,
+      "cells": 2612,
+      "mismatch": 0,
+      "minimum_margin": 7.0,
+      "binary": "00000001"
+    },
+    {
+      "file": "order_01_answer.png",
+      "width": 1600,
+      "zone": "answer",
+      "word": 0,
+      "cells": 2612,
+      "mismatch": 0,
+      "minimum_margin": 15.0,
+      "binary": "00000000"
+    },
+    {
+      "file": "order_02_answer.png",
+      "width": 1600,
+      "zone": "answer",
+      "word": 0,
+      "cells": 2612,
+      "mismatch": 0,
+      "minimum_margin": 15.0,
+      "binary": "00000000"
+    },
+    {
+      "file": "order_03_answer.png",
+      "width": 1600,
+      "zone": "answer",
+      "word": 53,
+      "cells": 2612,
+      "mismatch": 0,
+      "minimum_margin": 14.0,
+      "binary": "00110101"
+    },
+    {
+      "file": "order_04_answer.png",
+      "width": 1600,
+      "zone": "answer",
+      "word": 4,
+      "cells": 2612,
+      "mismatch": 0,
+      "minimum_margin": 15.0,
+      "binary": "00000100"
+    },
+    {
+      "file": "order_05_answer.png",
+      "width": 1600,
+      "zone": "answer",
+      "word": 43,
+      "cells": 2612,
+      "mismatch": 0,
+      "minimum_margin": 15.0,
+      "binary": "00101011"
+    },
+    {
+      "file": "order_06_answer.png",
+      "width": 1600,
+      "zone": "answer",
+      "word": 204,
+      "cells": 2612,
+      "mismatch": 0,
+      "minimum_margin": 12.0,
+      "binary": "11001100"
+    },
+    {
+      "file": "order_07_answer.png",
+      "width": 1600,
+      "zone": "answer",
+      "word": 251,
+      "cells": 2612,
+      "mismatch": 0,
+      "minimum_margin": 10.0,
+      "binary": "11111011"
+    },
+    {
+      "file": "order_08_answer.png",
+      "width": 1600,
+      "zone": "answer",
+      "word": 82,
+      "cells": 2612,
+      "mismatch": 0,
+      "minimum_margin": 15.0,
+      "binary": "01010010"
+    },
+    {
+      "file": "order_09_answer.png",
+      "width": 1600,
+      "zone": "answer",
+      "word": 66,
+      "cells": 2612,
+      "mismatch": 0,
+      "minimum_margin": 15.0,
+      "binary": "01000010"
+    },
+    {
+      "file": "order_10_answer.png",
+      "width": 1600,
+      "zone": "answer",
+      "word": 80,
+      "cells": 2612,
+      "mismatch": 0,
+      "minimum_margin": 15.0,
+      "binary": "01010000"
+    },
+    {
+      "file": "River_UHD.mp4",
+      "frame": 1442,
+      "width": 3840,
+      "zone": "fractal",
+      "word": 1,
+      "cells": 3000,
+      "mismatch": 0,
+      "minimum_margin": 16.0,
+      "population": 616
+    },
+    {
+      "file": "River_UHD.mp4",
+      "frame": 1820,
+      "width": 3840,
+      "zone": "answer",
+      "word": 1,
+      "cells": 2612,
+      "mismatch": 0,
+      "minimum_margin": 20.0,
+      "binary": "00000001"
+    },
+    {
+      "file": "River_1080p.mp4",
+      "frame": 1442,
+      "width": 1920,
+      "zone": "fractal",
+      "word": 1,
+      "cells": 3000,
+      "mismatch": 0,
+      "minimum_margin": 5.0,
+      "population": 616
+    },
+    {
+      "file": "River_1080p.mp4",
+      "frame": 1820,
+      "width": 1920,
+      "zone": "answer",
+      "word": 1,
+      "cells": 2612,
+      "mismatch": 0,
+      "minimum_margin": 20.0,
+      "binary": "00000001"
+    }
+  ]
+}

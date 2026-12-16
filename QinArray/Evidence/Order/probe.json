@@ -1,0 +1,58 @@
+[
+  {
+    "file": "probe0_1442.png",
+    "a": 73,
+    "b": 167,
+    "op": "XOR",
+    "flip": false,
+    "width": 1920,
+    "zone": "fractal",
+    "word": 238,
+    "cells": 3000,
+    "mismatch": 0,
+    "minimum_margin": 7.0,
+    "population": 1478
+  },
+  {
+    "file": "probe0_1820.png",
+    "a": 73,
+    "b": 167,
+    "op": "XOR",
+    "flip": false,
+    "width": 1920,
+    "zone": "answer",
+    "word": 238,
+    "cells": 2612,
+    "mismatch": 0,
+    "minimum_margin": 17.0,
+    "binary": "11101110"
+  },
+  {
+    "file": "probe1_1442.png",
+    "a": 73,
+    "b": 167,
+    "op": "XOR",
+    "flip": true,
+    "width": 1920,
+    "zone": "fractal",
+    "word": 239,
+    "cells": 3000,
+    "mismatch": 0,
+    "minimum_margin": 7.0,
+    "population": 1366
+  },
+  {
+    "file": "probe1_1820.png",
+    "a": 73,
+    "b": 167,
+    "op": "XOR",
+    "flip": true,
+    "width": 1920,
+    "zone": "answer",
+    "word": 239,
+    "cells": 2612,
+    "mismatch": 0,
+    "minimum_margin": 17.0,
+    "binary": "11101111"
+  }
+]
